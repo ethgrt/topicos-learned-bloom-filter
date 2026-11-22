@@ -1,7 +1,8 @@
-
 import ipaddress
 import string
 from urllib.parse import urlsplit
+
+import pandas as pd
 
 
 FEATURE_NAMES = [
@@ -68,3 +69,10 @@ def extract_features(url):
     }
 
     return features
+
+
+def feature_frame(urls):
+    """Extract features in the order required by the model."""
+    return pd.DataFrame(
+        [extract_features(url) for url in urls], columns=FEATURE_NAMES
+    )

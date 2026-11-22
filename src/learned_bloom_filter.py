@@ -1,15 +1,17 @@
-
 import numpy as np
-import pandas as pd
 
 from src.bloom_filter import BloomFilter
-from src.features import FEATURE_NAMES, extract_features
+from src.features import feature_frame
+from src.model import membership_scores
 
 
 class LearnedBloomFilter:
     """Learned Bloom Filter with a logistic regression model and backup BF."""
 
-    def __init__(self, model, blacklist, tau=0.9, backup_fpr=0.001):
+    def __init__(
+        self, model, blacklist, tau=0.9, backup_fpr=0.001, *, scores=None
+    ):
+        """Build the backup using scores aligned with the blacklist order."""
         if not 0 <= tau <= 1:
             raise ValueError("tau must be between 0 and 1.")
 
@@ -24,7 +26,7 @@ class LearnedBloomFilter:
 
         # Build the backup from blacklist keys rejected by the model
         blacklist = list(blacklist)
-        scores = self.predict_scores(blacklist)
+        scores = self._resolve_scores(blacklist, scores)
 
         backup_keys = [
             url for url, score in zip(blacklist, scores)
@@ -44,17 +46,16 @@ class LearnedBloomFilter:
 
     def predict_scores(self, urls):
         """Predict membership scores for a batch of URLs."""
-        urls = list(urls)
+        return membership_scores(self.model, feature_frame(urls))
 
-        if not urls:
-            return np.array([], dtype=float)
+    def _resolve_scores(self, urls, scores):
+        if scores is None:
+            return self.predict_scores(urls)
 
-        features = pd.DataFrame(
-            [extract_features(url) for url in urls],
-            columns=FEATURE_NAMES
-        )
-
-        return self.model.predict_proba(features)[:, 1]
+        scores = np.asarray(scores)
+        if scores.shape != (len(urls),):
+            raise ValueError("Provide one score per URL in the same order.")
+        return scores
 
     def contains(self, url):
         """Check membership for a single URL."""
@@ -68,10 +69,10 @@ class LearnedBloomFilter:
 
         return self.backup.contains(url)
 
-    def contains_many(self, urls):
-        """Check membership for a batch of URLs."""
+    def contains_many(self, urls, *, scores=None):
+        """Check a batch, optionally using aligned scores from the fitted model."""
         urls = list(urls)
-        scores = self.predict_scores(urls)
+        scores = self._resolve_scores(urls, scores)
 
         predictions = scores >= self.tau
 
