@@ -1,7 +1,8 @@
 import numpy as np
+from scipy.special import expit
 
 from src.bloom_filter import BloomFilter
-from src.features import feature_frame
+from src.features import FEATURE_NAMES, extract_features, feature_frame
 from src.model import membership_scores
 
 
@@ -107,3 +108,39 @@ class LearnedBloomFilter:
     def total_memory_bytes(self):
         """Return numeric model state plus backup bit-array memory."""
         return self.model_memory_bytes() + self.backup_memory_bytes()
+
+
+class DirectInferenceLBF:
+    """Single-query inference over the existing fitted model and backup."""
+
+    def __init__(self, reference):
+        fitted = reference.model
+        scaler = fitted.named_steps["scaler"]
+        classifier = fitted.named_steps["classifier"]
+        assert list(fitted.feature_names_in_) == FEATURE_NAMES
+        assert list(classifier.classes_) == [0, 1]
+        assert classifier.coef_.shape == (1, len(FEATURE_NAMES))
+        assert scaler.with_mean and scaler.with_std
+
+        self.feature_names = tuple(FEATURE_NAMES)
+        self.mean = scaler.mean_
+        self.scale = scaler.scale_
+        self.coefficients = classifier.coef_[0]
+        self.intercept = classifier.intercept_[0]
+        self.tau = reference.tau
+        self.backup = reference.backup
+
+    def score(self, url):
+        features = extract_features(url)
+        values = np.fromiter(
+            (features[name] for name in self.feature_names),
+            dtype=np.float64, count=len(self.feature_names),
+        )
+        values -= self.mean
+        values /= self.scale
+        return expit(values @ self.coefficients + self.intercept)
+
+    def contains(self, url):
+        if self.score(url) >= self.tau:
+            return True
+        return self.backup is not None and self.backup.contains(url)

@@ -1,0 +1,3 @@
+dataset,blacklist_urls,raw_utf8_bytes,offset_entries,offset_width_bytes,compact_exact_bytes,bf_counted_bytes,lbf_counted_bytes,bf_storage_reduction_fraction,lbf_storage_reduction_fraction
+PhiUSIIL,100520,4646258,100521,4,5048342,120536,45902,0.9761236461396633,0.9909075098319409
+PhreshPhish,100520,5307386,100521,4,5709470,120536,103333,0.9788884082060156,0.9819014724659206

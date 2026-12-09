@@ -1,0 +1,9 @@
+dataset,query_category,route,query_count,query_fraction,backup_keys,mean_us,median_us,p95_us
+PhiUSIIL,Benign test,Backup,26963,0.999740452354468,37855,37.1017616734043,31.3,55.5
+PhiUSIIL,Benign test,Direct acceptance,7,0.0002595476455320727,37855,34.41904761904762,29.7,46.0
+PhiUSIIL,Blacklist sample,Backup,3706,0.3706,37855,37.3982460874258,32.8,56.5
+PhiUSIIL,Blacklist sample,Direct acceptance,6294,0.6294,37855,34.72771422518801,30.4,56.0
+PhreshPhish,Benign test,Backup,26879,0.9966258806080831,80270,42.69402135496112,36.9,64.9
+PhreshPhish,Benign test,Direct acceptance,91,0.0033741193919169447,80270,37.832967032967034,33.0,58.51999999999997
+PhreshPhish,Blacklist sample,Backup,7988,0.7988,80270,43.94359873143048,37.7,68.1
+PhreshPhish,Blacklist sample,Direct acceptance,2012,0.2012,80270,44.42697150430749,39.1,76.6

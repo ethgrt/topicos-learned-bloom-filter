@@ -1,0 +1,33 @@
+dataset,query_category,filter,stage,query_count,mean_us,median_us,p95_us
+PhiUSIIL,Benign test,Optimized LBF,Feature extraction,26970,24.035810159436412,20.6,36.8
+PhiUSIIL,Benign test,Optimized LBF,Vector packing,26970,3.8051093807934744,3.2,5.6
+PhiUSIIL,Benign test,Optimized LBF,Normalization,26970,1.931338524286244,1.6,2.9
+PhiUSIIL,Benign test,Optimized LBF,Logistic score,26970,3.2443159065628473,2.6,5.1
+PhiUSIIL,Benign test,Optimized LBF,Threshold and routing,26970,0.3514349276974416,0.3,0.6
+PhiUSIIL,Benign test,Optimized LBF,Backup lookup,26963,5.309876497422394,4.6,8.6
+PhiUSIIL,Benign test,BF,Hash generation,26970,3.608290693362996,3.2,5.9
+PhiUSIIL,Benign test,BF,Bit lookup,26970,0.8671041898405636,0.7,2.0
+PhiUSIIL,Blacklist sample,Optimized LBF,Feature extraction,10000,26.45354,23.3,42.1
+PhiUSIIL,Blacklist sample,Optimized LBF,Vector packing,10000,3.62824,3.2,5.4
+PhiUSIIL,Blacklist sample,Optimized LBF,Normalization,10000,1.81958,1.6,2.8
+PhiUSIIL,Blacklist sample,Optimized LBF,Logistic score,10000,3.0071999999999997,2.6,4.6
+PhiUSIIL,Blacklist sample,Optimized LBF,Threshold and routing,10000,0.32975,0.3,0.5
+PhiUSIIL,Blacklist sample,Optimized LBF,Backup lookup,3706,7.111063140852671,6.4,10.6
+PhiUSIIL,Blacklist sample,BF,Hash generation,10000,5.7118199999999995,5.3,8.9
+PhiUSIIL,Blacklist sample,BF,Bit lookup,10000,1.99711,1.8,3.1
+PhreshPhish,Benign test,Optimized LBF,Feature extraction,26970,28.597315535780496,25.3,45.9
+PhreshPhish,Benign test,Optimized LBF,Vector packing,26970,3.8552280311457174,3.2,5.6
+PhreshPhish,Benign test,Optimized LBF,Normalization,26970,1.9599666295884315,1.6,2.9
+PhreshPhish,Benign test,Optimized LBF,Logistic score,26970,3.2559325176121616,2.6,5.0
+PhreshPhish,Benign test,Optimized LBF,Threshold and routing,26970,0.3717204301075269,0.3,0.6
+PhreshPhish,Benign test,Optimized LBF,Backup lookup,26879,5.478838498456043,4.8,8.8
+PhreshPhish,Benign test,BF,Hash generation,26970,3.769777530589544,3.3,6.1
+PhreshPhish,Benign test,BF,Bit lookup,26970,0.8770077864293659,0.7,2.1
+PhreshPhish,Blacklist sample,Optimized LBF,Feature extraction,10000,33.038050000000005,32.2,51.5
+PhreshPhish,Blacklist sample,Optimized LBF,Vector packing,10000,4.65993,4.9,6.1
+PhreshPhish,Blacklist sample,Optimized LBF,Normalization,10000,2.44329,2.5,3.4
+PhreshPhish,Blacklist sample,Optimized LBF,Logistic score,10000,4.17324,4.3,6.1
+PhreshPhish,Blacklist sample,Optimized LBF,Threshold and routing,10000,0.45357,0.5,0.6
+PhreshPhish,Blacklist sample,Optimized LBF,Backup lookup,7988,8.962781672508763,9.5,11.8
+PhreshPhish,Blacklist sample,BF,Hash generation,10000,6.62271,6.8,9.3
+PhreshPhish,Blacklist sample,BF,Bit lookup,10000,2.5636900000000002,2.6,3.7

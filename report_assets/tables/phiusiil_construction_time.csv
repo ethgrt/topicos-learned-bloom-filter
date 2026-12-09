@@ -1,0 +1,7 @@
+stage,repetitions,mean_seconds,median_seconds,min_seconds,max_seconds
+BF total,3,0.3102725,0.3091531,0.3088338,0.3128307
+LBF training data preparation,3,2.5627473,2.5410229,2.5027234,2.6444956
+LBF model training,3,0.7226092,0.7208329,0.6927523,0.7542424
+LBF blacklist scoring and key selection,3,0.0152713,0.015782,0.0136414,0.0163905
+LBF backup construction,3,0.1138513,0.1104481,0.108984,0.1221218
+LBF total,3,3.4144791,3.4331691,3.3195652,3.490703
